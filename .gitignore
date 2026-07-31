@@ -1,0 +1,21 @@
+# Ren'Py compiles every .rpy into a .rpyc next to it. Generated, never edited.
+*.rpyc
+*.rpyb
+*.rpymc
+
+# Per-run junk Ren'Py drops in the project folder.
+log.txt
+errors.txt
+traceback.txt
+
+# Compiled bytecode and asset caches.
+ashgrove/game/cache/
+ashgrove/game/saves/
+
+# Packaged builds.
+ashgrove/*-dists/
+
+# Screenshots written by the smoke test when ASHGROVE_SHOTS is set.
+shots/
+
+.DS_Store
