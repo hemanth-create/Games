@@ -29,6 +29,35 @@ you the question the whole time, one move at a time.
 It's a mystery with no villain. The answer is a decision Ida made in ninety
 seconds during a storm, and refused to defend for the rest of her life.
 
+## The core mechanic: knowledge is a currency
+
+The three characters are not three separate conversations. **A fact you learn
+from one is something you can spend on another**, and most of the game is only
+reachable that way.
+
+Marisol will deflect any question about Ida for as long as you ask her nicely —
+but she cannot argue with paper, so a document from Wren's archive opens her up.
+Wren gives you documents and no feelings, but bring her something a person said
+out loud and she'll hand over the record that proves it whether or not she likes
+you yet. Theo is holding the last piece and won't give it to you for being
+family. He'll trade it for what Marisol said, because he needs that more than he
+needs to keep it.
+
+Concretely: those are dialogue options that **only appear** once you know the
+right thing, written so the option text tells you what you're spending —
+*"Tell her Wren showed you the harbourmaster's log."* You can watch the mechanic
+work without anyone explaining it.
+
+So the **order** you visit people in is the real decision, and the hardest piece
+in the game has two completely different routes to it: earn one person
+completely, or carry the other two across town to him. Both work. They end
+differently.
+
+Choices cost something now, too. Pushing Marisol hard on day 2 gets you a fact
+immediately and burns two trust — which shuts the warm route to her last secret
+on day 3. And you can hand Theo's envelope back unopened, giving up the answer
+entirely, which is its own ending.
+
 ---
 
 ## Playing it
@@ -96,6 +125,21 @@ and the ending card all read from that list.
 **Change how someone feels.** `$ bond("theo", 2)`. Gate on it with
 `if liking("theo") >= 7:`.
 
+**Add a knowledge-gated option.** Put a condition on a menu line — that's all
+it takes:
+
+```renpy
+menu:
+    "Tell her Wren showed you the log." if knows("harbourmaster"):
+        $ tell("marisol", "harbourmaster")
+        ...
+```
+
+`knows(...)` asks what the player has found out; `tell(...)` records that they
+repeated it to someone, so a scene can play the full version once and a shorter
+acknowledgement afterwards. Always leave at least one ungated option in a menu
+or a player who knows nothing gets stuck.
+
 ### Swapping in real art
 
 Right now every background and character is a coloured rectangle generated in
@@ -138,6 +182,11 @@ patches around at test scope only.
 
 ## Screenshots
 
+The mechanic, visible: the top two options here don't exist on a run where you
+haven't been to the archive and the café first.
+
+![A knowledge-gated menu](docs/screenshots/knowledge-gate.png)
+
 | | |
 |---|---|
 | ![Choice](docs/screenshots/choice.png) | ![Journal](docs/screenshots/journal.png) |
@@ -149,11 +198,16 @@ patches around at test scope only.
 ## Current scope
 
 Built and working: the day/slot clock, the town map, trust and truth tracking,
-branching dialogue with choices that matter, three characters with three days of
-content each, the journal, three endings, saves and load (free from Ren'Py), and
-the automated smoke test.
+knowledge-gated dialogue with choices that carry real costs, three characters
+with three days of content each, the journal, three endings with multiple routes
+into each, saves and load (free from Ren'Py), and the automated smoke test.
 
 Deliberately not built yet: real art, sound, minigames, and days 4–7. The
 architecture has room for all of them; they're content, not engineering.
 
-Roughly 5,100 words of script across 360 dialogue blocks.
+Roughly 6,900 words of script across 476 dialogue blocks and 10 choice points.
+
+The smoke test deliberately walks the longest knowledge chain in the game —
+Wren's records to Marisol's account to Theo's envelope — and ends on 6/6 and the
+STAY ending. If any gate in that chain breaks, the option it looks for isn't on
+screen and the test fails rather than quietly taking a different path.

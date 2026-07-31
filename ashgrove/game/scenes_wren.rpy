@@ -2,12 +2,15 @@
 #  ASHGROVE — THE ARCHIVE  (Wren)
 #
 #  Wren is the spine of the mystery. She holds three of the six pieces, and she
-#  is the only character who gates on *precision* rather than warmth: ask her a
-#  vague question and you get a vague answer and you have burned a move.
+#  gates on *precision* rather than warmth: ask a vague question, get a vague
+#  answer, and you have burned a move.
 #
-#  She is also the safety net. A player who spends every move here still gets
-#  four pieces and a real ending -- they just get it cold, with no one's voice
-#  attached to it. Which is its own kind of answer about this town.
+#  She is also the safety net. A player who alienates everyone else can still
+#  reach four pieces and a real ending here -- they just get it cold, with no
+#  one's voice attached to it, which is its own answer about this town.
+#
+#  And she trades. Bring her something a person said out loud and she will give
+#  you back the document that proves it, whether or not she likes you yet.
 # =============================================================================
 
 
@@ -93,137 +96,250 @@ label lib_day1:
 
 
 # -----------------------------------------------------------------------------
+#  Day 2. A name works as well as a year here -- if the café gave you `cal`,
+#  you can walk in with that instead and get to the same place by a different
+#  road. Bring her nothing and she still won't let you leave empty-handed.
+# -----------------------------------------------------------------------------
 
 label lib_day2:
 
     "She has something on the desk under a cloth before you're through the door, which means she has been expecting you and has been enjoying it."
 
-    if knows("harbourmaster"):
+    menu:
 
-        pc "The harbourmaster's log. November 1987."
+        "Ask for the harbourmaster's log, November 1987." if knows("harbourmaster"):
 
-        w "Yes."
+            $ tell("wren", "harbourmaster")
 
-        "She lifts the cloth. It's a hardbacked ledger, salt-stained down one edge, and it is already open."
+            pc "The harbourmaster's log. November 1987."
 
-        w "Fourteenth of November. Force ten, gusting eleven, out of the north-east. Worst sea this coast recorded in the eighties."
+            w "Yes."
 
-        w "Two vessels lost outside the mouth inside forty minutes. The {i}Merren{/i}, single-handed, local. And a chartered ketch out of Tarn with four aboard."
+            "She lifts the cloth. It's a hardbacked ledger, salt-stained down one edge, and it is already open."
 
-        $ learn("the_storm")
+            w "Fourteenth of November. Force ten, gusting eleven, out of the north-east. Worst sea this coast recorded in the eighties."
 
-        "The entries are in your grandmother's handwriting. It gets worse down the page, and then at 21:40 it stops being handwriting at all and becomes something you can barely read."
+            w "Two vessels lost outside the mouth inside forty minutes. The {i}Merren{/i}, single-handed, local. And a chartered ketch out of Tarn with four aboard."
 
-        w "She wrote that log while it was happening. Harbourmasters are required to. Most of them fill it in afterwards over a drink."
+            $ learn("the_storm")
 
-        w "She didn't."
+            "The entries are in your grandmother's handwriting. It gets worse down the page, and then at 21:40 it stops being handwriting at all and becomes something you can barely read."
 
-        $ bond("wren", 2)
+            w "She wrote that log while it was happening. Harbourmasters are required to. Most of them fill it in afterwards over a drink."
 
-        if not knows("cal"):
-            pc "The {i}Merren{/i} — whose boat was that?"
-            w "Callum Rennick. Her husband."
-            "She says it the way she says everything, which is the only reason you can hear it at all."
-            $ learn("cal")
-            w "I'm aware that's a difficult sentence. I've found that people prefer difficult sentences delivered plainly, and I'm not able to deliver them any other way."
+            w "She didn't."
 
-        w "There is a further document. I'm not going to fetch it today."
+            $ bond("wren", 2)
 
-        pc "Why not?"
+            if not knows("cal"):
+                pc "The {i}Merren{/i} — whose boat was that?"
+                w "Callum Rennick. Her husband."
+                "She says it the way she says everything, which is the only reason you can hear it at all."
+                $ learn("cal")
+                w "I'm aware that is a difficult sentence. I've found people prefer difficult sentences delivered plainly, and I am not able to deliver them any other way."
 
-        w "Because you'd read it as a fact and it isn't one, it's a decision, and I want you to have heard a human being say it out loud first."
+            w "There is a further document. I'm not fetching it today."
 
-        w "Go to the café."
+            pc "Why not?"
 
-    else:
+            w "Because you would read it as a fact, and it isn't one, it's a decision. I want you to have heard a human being say it out loud first."
 
-        pc "I want to know what happened to my grandmother."
+            w "Go to the café."
 
-        w "Still not a document."
+        "Ask her about Callum Rennick." if knows("cal"):
 
-        "She waits. You don't have anything better."
+            $ tell("wren", "cal")
 
-        w "All right. I'll give you one for free, because you've come twice and that's twice more than your father ever did."
+            pc "Callum Rennick. I want whatever you've got."
 
-        w "Your grandmother was harbourmaster of this town. That is a job with legal duties, and the year that matters is 1987."
+            "She stops with her hand halfway to the cloth."
 
-        $ learn("harbourmaster")
-        $ bond("wren", 1)
+            w "Somebody's been talking to you properly. Good."
 
-        w "Now go away and come back with a proper request. I mean that pleasantly."
+            w "Callum Rennick, born 1948, married Ida Vasey 1971. One boat, the {i}Merren{/i}, registered here. Died 14 November 1987."
+
+            "She lifts the cloth. The ledger underneath is open at a page she did not need to look for."
+
+            w "Which is the same night as this. Harbourmaster's log, force ten out of the north-east. Two boats lost outside the mouth inside forty minutes."
+
+            w "The {i}Merren{/i}, single-handed. And a chartered ketch out of Tarn with four aboard."
+
+            $ learn("the_storm")
+
+            if not knows("harbourmaster"):
+                pc "Who was harbourmaster?"
+                w "Your grandmother. Appointed 1979, still in post that night."
+                $ learn("harbourmaster")
+                w "I can see that landing. Take a moment."
+
+            "The entries are in Ida's handwriting, and at 21:40 it stops being handwriting and becomes something you can barely read."
+
+            $ bond("wren", 2)
+
+            w "She wrote that while it was happening. She was required to. Most of them fill it in afterwards over a drink."
+
+            w "There is one more document and you are not having it today. Go and let somebody say it out loud to you first."
+
+        "Ask her what she thinks happened.":
+
+            w "No."
+
+            pc "That's it? No?"
+
+            w "I have opinions. I keep them in a different building."
+
+            "She does, however, put the kettle on, which from her is practically an embrace."
+
+            w "I will say this much, because it's procedure and not opinion."
+
+            w "A harbourmaster in 1987 had statutory duties. When a vessel went down, the decisions were hers and the record was hers, and both of those things were legally her name on a page."
+
+            $ bond("wren", 1)
+
+            w "Whatever this town thinks it knows about your grandmother, it is thinking about a woman doing a job. Come back with a year and I'll show you the job."
+
+        "Tell her you still don't know what to ask for.":
+
+            w "Still not a document."
+
+            "She waits. You don't have anything better."
+
+            w "All right. One for free, because you've come twice, and that is twice more than your father ever did."
+
+            w "Your grandmother was harbourmaster of this town. That is a post with legal duties. The year that matters is 1987."
+
+            $ learn("harbourmaster")
+            $ bond("wren", 1)
+
+            w "Now go away and come back with a proper request. I mean that pleasantly."
 
     return
 
 
+# -----------------------------------------------------------------------------
+#  Day 3. The readiness sheet is the piece that reframes everything, and Wren
+#  will trade it for something she can't get herself: what a person said out
+#  loud. Bring her Marisol's account and rank stops mattering.
 # -----------------------------------------------------------------------------
 
 label lib_day3:
 
     "The ledger is still out. So is a second, thinner folder that wasn't there yesterday."
 
-    if liking("wren") >= 4 and knows("the_storm"):
+    menu:
 
-        w "You came back. Good. Sit down, this is the one that matters."
+        "Tell her what Marisol said about the four." if knows("she_chose"):
 
-        "She opens the folder. It's a single sheet — a maintenance and readiness record, ruled in columns, deeply boring, and it stops your breath."
+            $ tell("wren", "she_chose")
 
-        w "Ashgrove had one rescue launch. The {i}Bellwether{/i}. Six metres, twin outboard, crewed by whoever was on the wall when the horn went."
+            pc "Marisol was standing next to her. She says Ida sent the launch to the charter. To the four."
 
-        w "In a force ten she could make one run outside the mouth. One. That is not my opinion, that's the coxswain's statement at the inquest, and he was a cautious man who thought {i}one{/i} was optimistic."
+            "Wren sits back. For the first time in three days she looks like somebody who has been handed something instead of asked for something."
 
-        $ learn("one_boat")
+            w "She's never said that to me. Eleven years I've had this folder and she has never once said that to me."
 
-        "You look at the sheet for a while."
+            pc "Would you have asked her?"
 
-        pc "Two boats went down."
+            w "No. Obviously not. That's rather the trouble with me."
 
-        w "Two boats went down."
+            "She opens the folder without being asked. A single sheet, ruled in columns, deeply boring."
 
-        pc "And one launch that could go out once."
+            w "Then you should have this, and you should have it today."
 
-        w "Yes."
+            w "Ashgrove had one rescue launch. The {i}Bellwether{/i}. Six metres, twin outboard, crewed by whoever was on the wall when the horn went."
 
-        $ bond("wren", 2)
+            w "In a force ten she could make one run outside the mouth. One. That's the coxswain's statement at the inquest, and he was a cautious man who thought {i}one{/i} was optimistic."
 
-        w "I have sat with that document for eleven years and I want to say something that isn't archival, which I don't do."
+            $ learn("one_boat")
+            $ bond("wren", 3)
 
-        pc "Go on."
+            "You look at the sheet for a while."
 
-        w "Every single person in this town has an opinion about what she chose. Not one of them has read this sheet."
+            pc "So it was never two boats and a choice."
 
-        w "They think she was given a terrible choice. She wasn't. She was given a sum, and she did it correctly, in ninety seconds, in the dark."
+            w "It was two boats and one run."
 
-        w "That's much worse. Nobody wants it to be that."
+            w "Every person in this town has an opinion about what she chose. Not one of them has read this sheet."
 
-    elif knows("the_storm"):
+            w "They think she was given a terrible choice. She wasn't. She was given a sum, and she did it correctly, in ninety seconds, in the dark."
 
-        w "You want the launch records."
+            w "That is very much worse, and nobody wants it to be that."
 
-        pc "I do."
+        "Ask for the launch readiness records." if knows("the_storm") and liking("wren") >= 4:
 
-        w "I can see that you do."
+            w "You came back. Good. Sit down, this is the one that matters."
 
-        "She doesn't move to get them."
+            "She opens the folder. A single sheet — a maintenance and readiness record, ruled in columns, deeply boring, and it stops your breath."
 
-        w "You've been in here three times and you've treated this room like a vending machine. That's not a moral complaint, I've had worse, but I'm not a vending machine and this last one isn't a free document."
+            w "Ashgrove had one rescue launch. The {i}Bellwether{/i}. Six metres, twin outboard, crewed by whoever was on the wall when the horn went."
 
-        pc "What do you want?"
+            w "In a force ten she could make one run outside the mouth. One. That is not my opinion, that's the coxswain's statement at the inquest, and he was a cautious man who thought {i}one{/i} was optimistic."
 
-        w "Nothing you can give me by Friday. That's rather the problem."
+            $ learn("one_boat")
 
-        $ bond("wren", 1)
+            "You look at the sheet for a while."
 
-        w "Go and talk to somebody who loved her. You've got until the tide."
+            pc "Two boats went down."
 
-    else:
+            w "Two boats went down."
 
-        w "You've left it very late and you've come at it from the wrong end."
+            pc "And one launch that could go out once."
 
-        w "You want a story and you've never once asked me for a date."
+            w "Yes."
 
-        "She closes the ledger, not unkindly."
+            $ bond("wren", 2)
 
-        w "Whatever you sign tomorrow, sign it knowing you had three days and a town full of people who were waiting to be asked."
+            w "I have sat with that document for eleven years and I am about to say something that isn't archival, which I don't do."
+
+            pc "Go on."
+
+            w "Every single person in this town has an opinion about what she chose. Not one of them has read this sheet."
+
+            w "They think she was given a terrible choice. She wasn't. She was given a sum, and she did it correctly, in ninety seconds, in the dark."
+
+            w "That's much worse. Nobody wants it to be that."
+
+        "Ask about the inquest.":
+
+            w "January 1988. Four days, in the Tarn magistrates' court because ours flooded."
+
+            "She finds it without looking. Of course she does."
+
+            w "Finding: no fault. The harbourmaster acted within her duties and the conditions were beyond the launch's rated capacity."
+
+            pc "No fault."
+
+            w "No fault. In law that is the strongest thing anybody can say about a person, and it is worth precisely nothing at a family Christmas."
+
+            $ bond("wren", 2)
+
+            w "Your grandmother gave evidence for one hour and forty minutes. It is all here, and there is not one sentence in it about herself."
+
+            w "She was asked directly why she gave the order she gave. She said, and I am quoting, {i}it was the correct order.{/i}"
+
+            w "Then she sat down. That is the entire defence she ever offered, in her whole life, to anybody."
+
+        "Ask her why she cares this much.":
+
+            "It's not the question she was braced for."
+
+            w "..."
+
+            w "I moved here in 2014 for a job that pays badly, in a building that floods, cataloguing a town that has never once come in to read its own records."
+
+            w "Nobody visits an archive. They visit a café."
+
+            pc "That wasn't what I asked."
+
+            w "No, it wasn't. You're getting better at this."
+
+            $ bond("wren", 3)
+
+            w "Because she came in. Every November, for eleven years, your grandmother came in and sat where you're sitting and read the same log."
+
+            w "Never asked me for anything. Never explained. Put it back on the right shelf, which almost nobody does."
+
+            w "She was the only person in this town who thought what I keep here was worth anything. So yes. I care a great deal, and I would rather you had not made me say so."
 
     return
 

@@ -4,8 +4,10 @@
 #  Marisol gives you warmth immediately and truth almost never. She is the
 #  easiest person in town to get to 5 trust and the hardest to get past it.
 #
-#  She holds two pieces of the story: `cal` at trust 3, and `she_chose` at
-#  trust 6 -- the single hardest thing anybody in Ashgrove will say out loud.
+#  She cannot be talked round, but she cannot argue with paper. Bring her
+#  something Wren dug out of the archive and she stops being able to deflect --
+#  that is her whole design. Warmth alone gets you most of the way; the last
+#  step needs a document you had to spend another move to find.
 # =============================================================================
 
 
@@ -86,6 +88,10 @@ label harbour_day1:
 
 
 # -----------------------------------------------------------------------------
+#  Day 2. Four ways to spend the move, and they are genuinely different trades:
+#  a document if you went to Wren first, a fact if you're willing to spend
+#  trust for it, trust if you're willing to go home with nothing.
+# -----------------------------------------------------------------------------
 
 label harbour_day2:
 
@@ -93,61 +99,133 @@ label harbour_day2:
 
     m "Sit down. You want the eggs again or shall I be adventurous."
 
-    if liking("marisol") >= 3:
+    menu:
 
-        "You sit. She doesn't cook this time. She sits."
+        "Tell her Wren showed you the harbourmaster's log." if knows("harbourmaster"):
 
-        m "Go on then. You've got a face on you like a question."
+            $ tell("marisol", "harbourmaster")
 
-        pc "Who was Cal?"
+            pc "Wren pulled the harbour records for me. Ida was harbourmaster. Nineteen seventy-nine right through."
 
-        "She looks at the window for a while."
+            "She goes very still, in the way people do when a thing they have been steering around all week finally gets said in their own café."
 
-        m "Where did you get that name?"
+            m "Did she."
 
-        pc "It's on things. In the house. Two mugs, one name."
+            pc "You knew that."
 
-        m "..."
+            m "Course I knew that. Everyone knew that. It's not a secret, love, it's a job."
 
-        m "Cal was her husband. Your grandfather, though nobody ever made you call him that, did they."
+            pc "Then why has nobody said it?"
 
-        $ learn("cal")
+            m "..."
 
-        m "He had a boat. Half the town had a boat. His was called the {i}Merren{/i} and it was, I'm being honest with you, not a good boat."
+            "She sits down. That's new. She has not once sat down while you were eating."
 
-        pc "Had?"
+            m "Because if I say she was harbourmaster then the next thing you ask is what a harbourmaster {i}does{/i}, and then we're in it, aren't we."
 
-        m "Had."
+            $ bond("marisol", 1)
 
-        "She gets up and puts the pan on after all, even though neither of you wants anything, because her hands need something to do."
+            m "All right. Ask me a thing about the house instead and I'll answer it properly. Two mugs on that drainer, is it? You've noticed the two mugs."
 
-        m "November of eighty-seven. That's the year you're looking for, and I'd rather you got the rest of it from the archive than from me, because Wren can give it to you straight and I can't."
+            pc "I've noticed the two mugs."
 
-        $ bond("marisol", 1)
+            m "Cal. His name was Cal, he was her husband, and he had a boat called the {i}Merren{/i} that was, I'm being honest with you, not a good boat."
 
-        m "I'll tell you one thing though and then I want to talk about something else."
+            $ learn("cal")
 
-        m "Whatever your family told you she did — she didn't do it out of coldness. I was there. I want somebody in her family to know that before I die too."
+            m "That's your lot for today and I've gone further than I meant to."
 
-    else:
+            m "Go and see Wren again. Ask her for November of eighty-seven. She can give you that straight and I can't."
 
-        "You sit. She cooks, and talks about the fishing quota, and the new people who bought the chandlery, and the weather coming in Thursday."
+        "Ask about the two mugs on the drainer.":
 
-        "Every time the conversation drifts anywhere near your grandmother she moves it, gently, the way you'd move a child away from a road."
+            "You sit. She doesn't cook this time. She sits."
 
-        pc "Marisol —"
+            m "Go on then. You've got a face on you like a question."
 
-        m "Eggs are going cold."
+            pc "There are two mugs on the drainer at the house. Only one's ever been used."
 
-        "You eat the eggs."
+            if liking("marisol") >= 3:
 
-        $ bond("marisol", 1)
+                "She looks at the window for a while."
 
-        "She isn't punishing you. She's just decided you haven't earned it, and she is a woman who thinks that's a real thing you can earn."
+                m "Cal. Her husband. Your grandfather, though nobody ever made you call him that, did they."
+
+                $ learn("cal")
+
+                m "He had a boat. Half the town had a boat. His was the {i}Merren{/i} and it was not a good boat."
+
+                pc "Had?"
+
+                m "Had."
+
+                "She gets up and puts the pan on after all, even though neither of you wants anything, because her hands need something to do."
+
+                $ bond("marisol", 1)
+
+                m "November of eighty-seven is the year you're after. Get the rest from the archive. Wren can say it straight out and I have never once managed to."
+
+            else:
+
+                m "Two mugs is two mugs. People keep things."
+
+                "And that's the end of that. She cooks, and talks about the fishing quota, and the new people who bought the chandlery, and the weather coming in Thursday."
+
+                "Every time the conversation drifts anywhere near your grandmother she moves it, gently, the way you'd move a child away from a road."
+
+                $ bond("marisol", 1)
+
+                "She isn't punishing you. She's decided you haven't earned it, and she is a woman who thinks that's a real thing a person can earn."
+
+        "Push her. Ask what this town says she did.":
+
+            pc "What do people here say she did?"
+
+            "The radio is off and the pan is off and there is nothing for her to do with her hands."
+
+            m "Don't."
+
+            pc "Somebody has to tell me. I've got three days."
+
+            m "{i}Don't{/i}, love."
+
+            "She says it hard enough that the window rattles, or the wind does, and neither of you is sure which."
+
+            m "There was a storm. Her husband was in it. That's what this town says she did and I'll not put another word on it in my own café."
+
+            $ learn("cal")
+            $ bond("marisol", -2)
+            $ flags.add("pushed_marisol_hard")
+
+            "You have what you came for. It cost more than it was worth and you both know it."
+
+            m "Your eggs are going cold."
+
+            "You eat them. She stands at the counter with her back to you until you leave."
+
+        "Don't ask her anything. Let her talk about the quota.":
+
+            "You let her cook. You let her talk."
+
+            "She tells you about the quota, and the chandlery, and a man called Bern who has been wrong about the weather every day for forty years and has never once let it discourage him."
+
+            "You do not learn a single thing about your grandmother."
+
+            $ bond("marisol", 3)
+
+            "At the door she catches your sleeve, which she has not done before."
+
+            m "You're the first one of them that's just sat and let me talk."
+
+            m "Come back tomorrow. I'll have found some nerve by then, maybe."
 
     return
 
 
+# -----------------------------------------------------------------------------
+#  Day 3. The last piece she has is `she_chose`, and there are three roads to
+#  it: a document from Wren, thirty years of warmth, or news from Theo. Push
+#  her too hard on day 2 and the warm road is shut.
 # -----------------------------------------------------------------------------
 
 label harbour_day3:
@@ -158,77 +236,120 @@ label harbour_day3:
 
     pc "Last day."
 
-    if liking("marisol") >= 6 and knows("cal"):
+    menu:
 
-        m "Right. Ask me. Whatever it is. I've been up since four deciding I'd answer it."
+        "Ask her which boat the launch went to." if knows("one_boat"):
 
-        pc "There was one rescue boat. Two boats went down. Which one did she send it to?"
+            $ tell("marisol", "one_boat")
 
-        "The silence goes on long enough that you can hear the water under the floor."
+            pc "Wren showed me the readiness sheet for the {i}Bellwether{/i}. One run. That's all it had in that sea."
 
-        m "Not his."
+            pc "Two boats went down and the launch could only go to one of them."
 
-        $ learn("she_chose")
+            "Marisol closes her eyes."
 
-        m "There were four on the charter. Not from here. Weekenders, out of Tarn, they'd no business being out in that and everybody said so afterwards."
+            m "She kept that sheet, you know. Ida. Photocopy of it, in the desk. I always thought that was the cruellest thing she owned."
 
-        m "And there was Cal, on the {i}Merren{/i}, on his own."
+            pc "Which boat did she send it to?"
 
-        m "She stood in that harbour office with the radio in her hand for — I want to say a minute. People say she took an hour. It was not an hour. I was stood next to her."
+            "The silence goes on long enough that you can hear the water moving under the floor."
 
-        m "And she said, {i}send it to the four.{/i}"
+            m "Not his."
 
-        "Marisol's hands are flat on the table, and very steady, in the way that costs something."
+            $ learn("she_chose")
 
-        m "Then she put the radio down and she went outside and she stood on the wall and she watched, because she thought she ought to have to."
+            m "There were four on the charter. Weekenders, out of Tarn, no business being out in that and everybody said so afterwards."
 
-        pc "And my family —"
+            m "And there was Cal, on the {i}Merren{/i}, on his own."
 
-        m "Your family were told she made a choice. Which she did. Nobody ever told them the rest of it, because she wouldn't let anyone, including me."
+            m "She stood in that harbour office with the radio in her hand for — I want to say a minute. People say she took an hour. It was not an hour, I was stood next to her."
 
-        $ bond("marisol", 2)
+            m "And she said, {i}send it to the four.{/i}"
 
-        m "Thirty years, love. She let them all think she was a cold woman for thirty years, because the truth was worse."
+            "Marisol's hands are flat on the table, and very steady, in the way that costs something."
 
-        pc "Worse how?"
+            m "Then she put the radio down and she went out and stood on the wall and watched, because she thought she ought to have to."
 
-        m "You'll have to get that off Theo. That's not mine."
+            $ bond("marisol", 2)
 
-    elif liking("marisol") >= 3:
+            m "You'd not have got that out of me on Tuesday. But you brought me a piece of paper with numbers on it, and I've never in my life been able to argue with those."
 
-        m "Go on."
+            m "The rest isn't mine. Theo's got the rest."
 
-        pc "What did she do? In eighty-seven."
+        "Ask her gently what happened." if liking("marisol") >= 6 and "pushed_marisol_hard" not in flags:
 
-        m "..."
+            pc "You don't have to tell me. I'd like you to, but you don't have to."
 
-        m "She made a call. It was the right one and it cost her everything and I'm not going to sit here and hand you the details like it's gossip."
+            "That, of all the things you have said in three days, is the one that works."
 
-        pc "It's not gossip. She's my grandmother."
+            m "..."
 
-        m "She was. And you've had three days and thirty years, and I've had all of it."
+            m "Oh, that's not fair. That's exactly how she used to do it."
 
-        "That is not fair and she knows it isn't, and she looks away first."
+            "She pours herself the second mug after all."
 
-        m "I'm sorry. That was a rotten thing to say."
+            m "Not his. She sent the launch to the other boat."
 
-        $ bond("marisol", 1)
+            $ learn("she_chose")
 
-        m "Come back in the morning before your bus. I might be braver in the morning."
+            m "Four of them on a charter out of Tarn, nobody from here, no business being out in that weather. And Cal on his own on the {i}Merren{/i}."
 
-        "There is no morning. Your bus is at eight and the sale closes at nine."
+            m "I was stood next to her when she said it. {i}Send it to the four.{/i}"
 
-    else:
+            m "And then she went and stood on the wall and watched, because she thought she ought to have to."
 
-        m "You've been in and out of here three days and you've never once asked me a question I could answer."
+            $ bond("marisol", 2)
 
-        pc "I've asked you plenty."
+            m "Thirty years I've had that in me. Thank you for asking me nicely. Your father never did."
 
-        m "You've asked me about {i}her{/i}. That's not a question, that's a warrant."
+            m "The rest of it's Theo's. She left him something and I've never asked what."
 
-        "She pushes the second mug across anyway."
+        "Tell her Theo opened the envelope." if knows("her_words"):
 
-        m "Drink that. Get your bus. I'm not being cruel, love, I just haven't got it in me to be the one who tells you."
+            $ tell("marisol", "her_words")
+
+            pc "Theo opened it. The thing she left him."
+
+            m "Did he."
+
+            pc "It says she didn't choose. It says it was arithmetic. Cal knew the mouth, the four didn't, so the launch went where it could actually do something."
+
+            "Marisol puts both hands over her face, and stays like that long enough that you start to worry."
+
+            m "That woman."
+
+            m "That absolute — thirty years. Thirty years she let this town think she'd picked."
+
+            $ learn("she_chose")
+            $ bond("marisol", 3)
+
+            m "I asked her once. Nineteen ninety-something, we'd both had a drink. I said Ida, why did you send it to the four."
+
+            m "And she looked at me and she said, {i}because I'm a harbourmaster, Mari.{/i}"
+
+            m "And I thought that was her being cold. I have thought that for thirty years."
+
+            "She takes her hands away. Her face is wrecked and entirely calm."
+
+            m "It wasn't cold. She was telling me the whole answer and I wasn't listening."
+
+        "Don't ask. Just sit with her.":
+
+            "You sit. She pours. Neither of you says anything for a long time and it is not uncomfortable."
+
+            m "You're not going to ask, are you."
+
+            pc "No."
+
+            m "..."
+
+            m "Your grandmother would have asked. She'd have asked on Tuesday and she'd have been rude about it."
+
+            $ bond("marisol", 3)
+
+            m "I'm glad you didn't. I don't know what that says about me."
+
+            "The tide comes up. Somewhere out past the mouth a bell is ringing on a marker buoy, the way it has every day of her life and every day of Ida's."
 
     return
 

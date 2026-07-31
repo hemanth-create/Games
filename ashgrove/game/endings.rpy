@@ -16,7 +16,11 @@ label ending_router:
     scene bg black
     with Dissolve(2.0)
 
-    if knows("her_words") and closest() >= 7:
+    # STAY has two roads in, and they are opposites: you got the whole answer
+    # and somebody here wants you, or you handed the answer back unopened and
+    # somebody here wants you. Both are the same ending because both are the
+    # same decision -- that a person in this town matters more than the bus.
+    if (knows("her_words") or "left_the_envelope" in flags) and closest() >= 7:
         call ending_stay from _end_a
     elif truth_count() >= 4:
         call ending_know from _end_b
@@ -129,6 +133,10 @@ label ending_stay:
     scene bg black
     with Dissolve(2.5)
 
+    if "left_the_envelope" in flags and not knows("her_words"):
+        "He shows you the letter in November, on the anniversary, without being asked. You read it sitting on the blocks under the boat."
+        "You find you're glad you waited. It would have been a different thing entirely, read on a bus."
+
     "In the spring you put the {i}Merren{/i} back in the water. It floats, which surprises everybody including Theo."
 
     "Marisol comes down to watch and cries in a way she is furious about."
@@ -198,6 +206,15 @@ screen ending_summary():
                 text "Marisol [trust['marisol']]/10" size 26 color "#d9a75e"
                 text "Theo [trust['theo']]/10" size 26 color "#7fb3c4"
                 text "Wren [trust['wren']]/10" size 26 color "#9dbb86"
+
+            null height 4
+
+            if len(told) == 1:
+                text "You carried one thing from one person to another. That is how this town gives anything up." size 22 color "#8fa0b0" italic True
+            elif told:
+                text "You carried [len(told)] things from one person to another. That is how this town gives anything up." size 22 color "#8fa0b0" italic True
+            else:
+                text "You never once repeated to one of them what another had told you." size 22 color "#8fa0b0" italic True
 
             null height 16
 

@@ -1,12 +1,15 @@
 # =============================================================================
 #  ASHGROVE — THE BOATYARD  (Theo)
 #
-#  Theo is the inverse of Marisol: hostile early, and the only person who will
-#  give you the last piece of the story. He starts at 0 and he starts angry,
-#  and getting him to 7 takes deliberate choices on all three days.
+#  Theo is the inverse of Marisol: hostile early, and the only person holding
+#  the last piece. He starts at 0, he starts angry, and 7 trust takes deliberate
+#  choices on all three days.
 #
-#  He holds `her_words` -- Ida's own explanation, which she gave to him and
-#  not to her son. Most first playthroughs will not get it. That's deliberate.
+#  Or it doesn't. The other road to his envelope is to arrive already carrying
+#  what Marisol said out loud -- which itself needs Wren's document first. That
+#  is the spine of the game: the hardest thing to get is reachable either by
+#  earning one person completely, or by carrying the other two across town to
+#  him. Both are legitimate. They end differently.
 # =============================================================================
 
 
@@ -94,62 +97,119 @@ label yard_day2:
 
     "He's on the slip with a mug, watching the tide come in. He doesn't get up, but he does move over."
 
-    if liking("theo") >= 2:
+    t "Sit down or don't."
 
-        t "Sit down or don't."
+    menu:
 
-        "You sit down."
+        "Tell him you know who Cal was." if knows("cal"):
 
-        t "You been to Wren yet?"
+            $ tell("theo", "cal")
 
-        pc "Yesterday."
+            pc "The boat's called the {i}Merren{/i} because that was your grandfather's — sorry. Because that was Cal's boat."
 
-        t "Good. She's the only one in this town who'll give you a thing without making you feel like you've had a favour off her."
+            t "He wasn't my grandfather."
 
-        "He drinks his tea."
+            pc "No. I know. That's what I'm saying — he was mine, and I found that out on Tuesday from a photograph, and you've known it your whole life."
 
-        t "Ida taught me to read charts on this slip. I was eleven. My dad had gone to Aberdeen and not come back and she just — turned up. Every Saturday. Didn't ask me if I wanted it."
+            "Theo looks at the water for a while."
 
-        pc "That sounds like her."
+            t "Aye."
 
-        t "You wouldn't know."
+            t "That's the first thing you've said that wasn't a question."
 
-        "It's flat, not cruel. He's correcting a fact."
+            $ bond("theo", 3)
 
-        t "Sorry. That's — you're right, it does sound like her. That's exactly what she was like."
+            "He drinks his tea."
 
-        $ bond("theo", 2)
+            t "She never called him Cal to me. Always {i}your grandfather{/i}, when she was teaching me something on this boat. Took me years to work out she was doing it on purpose."
 
-        if knows("cal"):
-            pc "Can I ask you about Cal?"
-            t "..."
-            t "You can ask. I'll not answer today."
-            t "She left me something about all that. Told me not to open it. I haven't."
-            t "And before you say it — no, you can't have it. Not because you're you. Because I've had it a year and I've not earned opening it myself yet."
-            $ bond("theo", 1)
+            t "She was giving me one. Since mine had gone to Aberdeen."
+
+            "The tide comes up the slip."
+
+            t "She left me something. About all that. Told me not to open it and I haven't."
+
             $ flags.add("knows_about_envelope")
 
-    else:
+            t "And before you ask — no. Not because you're you. Because I've had it a year and I've not earned opening it myself yet."
 
-        t "Still here."
+        "Ask him what Ida was to him.":
 
-        pc "Still here."
+            "You sit down."
 
-        t "Thought you'd have signed and gone."
+            t "You been to Wren yet?"
 
-        "He drinks his tea and watches the water and does not offer you anything else, and after a few minutes standing there you realise you are the only one finding the silence difficult."
+            pc "Yesterday."
 
-        $ bond("theo", 1)
+            t "Good. She's the only one in this town who'll give you a thing without making you feel like you've had a favour off her."
 
-        t "Tide's in at four if you want to see the mouth properly. That's where it happened, if nobody's told you."
+            "He drinks his tea."
 
-        pc "Where what happened?"
+            t "Ida taught me to read charts on this slip. I was eleven. My dad had gone to Aberdeen and not come back and she just — turned up. Every Saturday. Didn't ask me if I wanted it."
 
-        t "Ask Wren."
+            pc "That sounds like her."
+
+            t "You wouldn't know."
+
+            "It's flat, not cruel. He's correcting a fact."
+
+            t "Sorry. That's — you're right, it does sound like her. That's exactly what she was like."
+
+            $ bond("theo", 2)
+
+        "Ask why he thinks he deserves the house more than you.":
+
+            pc "Say it, then. You think it should have been yours."
+
+            "He puts the mug down very carefully on the slip, which is worse than if he'd thrown it."
+
+            t "No. I don't."
+
+            t "That's the bit you've got wrong and you've had it wrong since Tuesday."
+
+            t "I don't want the house. I want somebody to have wanted it. And you turned up with a bag and a bus ticket home and you've been counting the days since you got here."
+
+            "That is true and there is nothing you can put against it."
+
+            t "She waited thirty years for one of you. Any of you. And she got a lad who's selling on Friday."
+
+            $ bond("theo", -2)
+            $ flags.add("challenged_theo")
+
+            "He picks the mug back up."
+
+            t "Right. Said it. Feel worse, oddly."
+
+            "You have not learned one thing about 1987 and you have learned a great deal about Theo, which is not the same and is not nothing."
+
+        "Say nothing. Watch the tide with him.":
+
+            "You sit down on the cold slip and you don't say anything at all."
+
+            "It takes about ten minutes before he stops bracing for a question."
+
+            t "..."
+
+            t "She used to do this. Sit here and not talk. I thought for years she was just tired."
+
+            $ bond("theo", 3)
+
+            t "Took me till about twenty to work out she was giving me somewhere to be."
+
+            "The tide comes in over the bottom of the slip and neither of you moves your feet in time, and both of you get wet, and he laughs — once, badly, like it's out of practice."
 
     return
 
 
+# -----------------------------------------------------------------------------
+#  Day 3. The envelope. Two roads in, and they are not the same road:
+#
+#    - Earn him completely (trust 7) and he gives it to you because he wants to.
+#    - Bring him what Marisol said and he gives it to you because you have
+#      something he needs more than he needs to keep it.
+#
+#  The second requires the full chain: Wren's document -> Marisol's account ->
+#  here. It works at any trust level, which is the point.
 # -----------------------------------------------------------------------------
 
 label yard_day3:
@@ -160,85 +220,155 @@ label yard_day3:
 
     pc "..."
 
-    if liking("theo") >= 7 and knows("she_chose"):
+    menu:
 
-        t "She wrote it about a month before. Handwriting's gone all over the place."
+        "Tell him what Marisol said about the four." if knows("she_chose"):
 
-        "He turns it over a few times. Doesn't open it again — he doesn't need to."
+            $ tell("theo", "she_chose")
 
-        t "You know what she did. With the launch."
+            pc "Marisol was stood next to her in the harbour office. She says Ida sent the launch to the charter. To the four off Tarn."
 
-        pc "I know."
+            pc "Not to Cal."
 
-        t "Then you know what everyone got told. Cold woman, made a hard call, four strangers over her own husband."
+            "Theo does not move for a long moment."
 
-        t "That's not what it says."
+            t "Say that again."
 
-        "He hands it to you. You have to take it carefully because the fold has almost worn through."
+            pc "She sent it to the four."
 
-        $ learn("her_words")
+            t "..."
 
-        ida "Cal knew the mouth better than any man alive. He'd been through worse in that boat and got home."
+            t "A year I've had this. A year, and I couldn't open it, because I thought if I opened it I'd find out she was — "
 
-        ida "The four on the charter didn't know it at all. They'd have been on the rocks inside ten minutes and they were."
+            "He stops."
 
-        ida "So it wasn't a choice between him and them. It was a choice between the boat that had a chance without me and the boat that had none."
+            pc "Cold."
 
-        ida "I sent it where it could do something. That is all I did. Any harbourmaster in the country would have done the same and most of them would have said so afterwards."
+            t "Aye."
 
-        ida "I never said it. Not once, not to his brother, not to my son, not at the inquest."
+            t "And now you've come down here on your last day and told me she said it out loud, in front of Mari, in the room, while it was happening."
 
-        ida "Because if I'd said it out loud — that I'd done the correct thing — then I'd have had to also be a woman who could do the correct thing while her husband drowned four hundred yards off her own wall."
+            "He turns the envelope over in his hands."
 
-        ida "I could not be that woman and still be his wife. So I let them all think I chose. Choosing is at least human."
+            t "That's not a cold woman. That's a woman who knew exactly what she was doing and did it anyway."
 
-        ida "It was not a choice. It was arithmetic. And I have never once been able to say that in a room with people in it."
+            t "Right. Then you should have this, because you're the one that went and got it."
 
-        "The paper is very light in your hands."
+            "He hands it to you. You have to take it carefully because the fold has almost worn through."
 
-        t "Aye."
+            $ learn("her_words")
+            $ bond("theo", 4)
 
-        "Neither of you says anything for a while. The tide comes up the slip."
+            call ida_last_letter from _ida_letter_a
 
-        $ bond("theo", 2)
+            t "She'd have liked that. You going round the three of us and putting it back together."
 
-        t "Thirty years, and the thing she couldn't live with wasn't that she got it wrong."
+            t "That's what she did with a chart when the tide had shifted. Never trusted one source. Never once."
 
-        t "It's that she got it right."
+        "Ask him for the envelope." if liking("theo") >= 7:
 
-    elif liking("theo") >= 4:
+            t "She wrote it about a month before. Handwriting's gone all over the place."
 
-        t "It's about your grandad. And the launch. And what she did."
+            "He turns it over a few times. Doesn't open it again — he doesn't need to."
 
-        pc "Can I read it?"
+            t "You know what she did. With the launch."
 
-        "He looks at you for a long moment, and you can see him genuinely weighing it, and you can see him decide against."
+            if knows("she_chose"):
+                pc "I know."
+            else:
+                pc "Not all of it. I know enough to know it wasn't simple."
 
-        t "No."
+            t "Then you know what everyone got told. Cold woman, made a hard call, four strangers over her own husband."
 
-        t "Not — look. It's not spite. You've been all right, these three days. Better than I expected off you."
+            t "That's not what it says."
 
-        t "But she gave it to me. And you're going to be on a bus in the morning and I'm going to still be here, and I've got to live in a town where I gave away the only thing she left me to a lad who was passing through."
+            "He hands it to you. You have to take it carefully because the fold has almost worn through."
 
-        $ bond("theo", 1)
+            $ learn("her_words")
+            $ bond("theo", 2)
 
-        t "I'm sorry. I know that's a rotten answer."
+            call ida_last_letter from _ida_letter_b
 
-        "It is. It's also completely fair, and you can't find anything to say against it."
+            "Neither of you says anything for a while. The tide comes up the slip."
 
-    else:
+            t "Thirty years, and the thing she couldn't live with wasn't that she got it wrong."
 
-        "He sees you and puts the envelope inside his jacket in one movement, like you might take it."
+            t "It's that she got it right."
 
-        t "No."
+        "Tell him he should keep it.":
 
-        pc "I haven't asked you anything."
+            pc "Don't. It's yours — she gave it to you, and I'm on a bus in the morning."
 
-        t "You've been here three days and you've asked me about her twice and about me never once. So — no."
+            "He looks at you like you've said something in a foreign language he half recognises."
 
-        t "Sign your papers. Get your bus."
+            t "You came down here to ask me for it."
 
-        "He goes back under the hull and this time you know he isn't coming out."
+            pc "I did. I've changed my mind."
+
+            t "..."
+
+            "He puts the envelope inside his jacket, and something about his shoulders comes down about an inch."
+
+            $ bond("theo", 5)
+            $ flags.add("left_the_envelope")
+
+            t "Right."
+
+            t "Right, well — that's the first thing anybody in your family's ever left in this town instead of taking out of it."
+
+            t "There's a Saturday thing. On the boat. It's not a job, there's no money in it. She did it with me for six years."
+
+            t "Eight o'clock. If you're not on that bus."
+
+        "Ask what she was like on a Saturday.":
+
+            "He doesn't answer for a while. Then he puts the envelope down on the blocks, face down, and starts talking."
+
+            t "Bossy. Genuinely awful to work with. Never once said well done, said {i}that'll do{/i} and that was the top mark available."
+
+            t "Brought sandwiches and ate all of them herself."
+
+            "You are both laughing, which is not what you came down here for."
+
+            $ bond("theo", 3)
+
+            t "She'd sit at the bow end about four o'clock and look out at the mouth. Every week. I thought that was just where you look."
+
+            t "It's not, though, is it. I worked that out about a year ago."
+
+            "He picks the envelope back up, but he doesn't put it away."
+
+            t "Come back before your bus if you can. I might have got braver."
+
+            "You have one day and no moves left, and both of you know it."
+
+    return
+
+
+# -----------------------------------------------------------------------------
+#  Ida's last letter, shared by both routes that reach it. Written as its own
+#  label so the two paths cannot drift apart when one of them gets edited.
+# -----------------------------------------------------------------------------
+
+label ida_last_letter:
+
+    ida "Cal knew the mouth better than any man alive. He'd been through worse in that boat and got home."
+
+    ida "The four on the charter didn't know it at all. They'd have been on the rocks inside ten minutes and they were."
+
+    ida "So it wasn't a choice between him and them. It was a choice between the boat that had a chance without me and the boat that had none."
+
+    ida "I sent it where it could do something. That is all I did. Any harbourmaster in the country would have done the same and most of them would have said so afterwards."
+
+    ida "I never said it. Not once, not to his brother, not to my son, not at the inquest."
+
+    ida "Because if I'd said it out loud — that I'd done the correct thing — then I'd have had to also be a woman who could do the correct thing while her husband drowned four hundred yards off her own wall."
+
+    ida "I could not be that woman and still be his wife. So I let them all think I chose. Choosing is at least human."
+
+    ida "It was not a choice. It was arithmetic. And I have never once been able to say that in a room with people in it."
+
+    "The paper is very light in your hands."
 
     return
 

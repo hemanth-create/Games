@@ -187,34 +187,59 @@ testcase default:
     "Look at the photographs"
 
     # ---- DAY 2 ---------------------------------------------------------
-    # Each click waits for the map, so it also waits out the night and letter.
-    move (0.5, 0.5) pattern "The Gull & Anchor"
+    # From here the run is a deliberate demonstration of the core mechanic:
+    # every choice below is an option that only exists because of something
+    # learned somewhere else. If a gate breaks, the pattern won't be on screen
+    # and the test fails rather than quietly picking a different line.
+
+    # Wren: the log, unlocked by knowing she was harbourmaster (day 1).
+    move (0.5, 0.5) pattern "Ashgrove Archive"
     pause 0.6
     $ shot("07_day2.png")
-    "The Gull & Anchor"
-
-    move (0.5, 0.5) pattern "Ashgrove Archive"
     "Ashgrove Archive"
+    move (0.5, 0.5) pattern "harbourmaster's log, November"
+    pause 0.6
+    $ shot("08_knowledge_gate.png")
+    "harbourmaster's log, November"
 
+    # Marisol: carrying Wren's document to the café is what stops her deflecting.
+    move (0.5, 0.5) pattern "The Gull & Anchor"
+    "The Gull & Anchor"
+    move (0.5, 0.5) pattern "Tell her Wren showed you"
+    "Tell her Wren showed you"
+
+    # Theo: opens up once you know who Cal was.
     move (0.5, 0.5) pattern "The Boatyard"
     "The Boatyard"
+    move (0.5, 0.5) pattern "know who Cal was"
+    "know who Cal was"
 
     # ---- DAY 3 ---------------------------------------------------------
+    # Wren -> Marisol -> Theo, each one spending what the last one gave.
     move (0.5, 0.5) pattern "Ashgrove Archive"
     pause 0.6
-    $ shot("08_day3.png")
+    $ shot("09_day3.png")
     "Ashgrove Archive"
+    move (0.5, 0.5) pattern "launch readiness records"
+    "launch readiness records"
 
     move (0.5, 0.5) pattern "The Gull & Anchor"
     "The Gull & Anchor"
+    move (0.5, 0.5) pattern "which boat the launch went to"
+    "which boat the launch went to"
 
+    # The payoff: Theo's envelope, bought with Marisol's account rather than
+    # with trust he was never given.
     move (0.5, 0.5) pattern "The Boatyard"
     "The Boatyard"
+    move (0.5, 0.5) pattern "what Marisol said about the four"
+    "what Marisol said about the four"
 
     # ---- ENDING ---------------------------------------------------------
-    # This path collects 4 of 6 pieces, which earns the KNOW ending.
+    # Chaining all three characters collects 6 of 6 and earns the STAY ending.
+    # Reaching it proves every knowledge gate in the game fired in order.
     move (0.5, 0.5) pattern "Leave Ashgrove"
     pause 1.2
-    $ shot("09_ending.png")
+    $ shot("10_ending.png")
     "Leave Ashgrove"
     pause 1.0

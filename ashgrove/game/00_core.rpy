@@ -37,6 +37,11 @@ default seen = set()
 # Small remembered choices that change how people speak to you later.
 default flags = set()
 
+# What you have repeated, and to whom. Ashgrove's core mechanic: a fact you
+# learned from one person is a thing you can spend on another. Knowing is only
+# half of it -- carrying it across town is the move.
+default told = set()
+
 
 # -----------------------------------------------------------------------------
 #  2. THE RULES
@@ -96,6 +101,26 @@ init -5 python:
     def knows(*pieces):
         """True only if every named piece has been discovered."""
         return all(p in store.truth for p in pieces)
+
+    def tell(who, piece):
+        """
+        Repeat something you know to somebody who doesn't. Returns True the
+        first time, so a scene can play the full version once and a shorter
+        acknowledgement afterwards.
+
+        This is what makes the three characters one investigation instead of
+        three separate conversations. Wren will hand you a document Marisol
+        cannot argue with; Marisol will say a thing out loud that finally buys
+        you Theo's envelope. None of them will do it unprompted.
+        """
+        key = "%s:%s" % (who, piece)
+        if key in store.told:
+            return False
+        store.told.add(key)
+        return True
+
+    def has_told(who, piece):
+        return ("%s:%s" % (who, piece)) in store.told
 
     def truth_count():
         return len(store.truth)
